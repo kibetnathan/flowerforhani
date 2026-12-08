@@ -1,17 +1,44 @@
 ---
 import '../styles/global.css';
+import PaperHero from '../components/PaperHero.astro';
+import EnvelopeCarousel from '../components/EnvelopeCarousel.astro';
+import FlowerBuriedEnvelope from '../components/FlowerBuriedEnvelope.astro';
 ---
 
-<html lang="en">
+<html lang="en" class="h-full bg-black">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lily Point-Lines</title>
+    <title>My Liver, you know my body</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gentium+Basic:wght@400;700&family=Mako&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <canvas id="gl"></canvas>
+  <body class="m-0 min-h-full overflow-x-hidden bg-black">
+    <canvas id="gl" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 block h-full w-full"></canvas>
+    <PaperHero />
+    <EnvelopeCarousel />
+    <FlowerBuriedEnvelope />
     <script>
       import '../scripts/lilies.ts';
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sakura-js@1.2.0/dist/sakura.min.css" />
+    <script is:inline src="https://cdn.jsdelivr.net/npm/sakura-js@1.2.0/dist/sakura.min.js"></script>
+    <script is:inline>
+      new Sakura('body', {
+        colors: [
+          { gradientColorStart: 'rgba(255, 219, 232, 0.95)', gradientColorEnd: 'rgba(242, 84, 133, 0.9)', gradientColorDegree: 120 },
+          { gradientColorStart: 'rgba(242, 84, 133, 0.95)', gradientColorEnd: 'rgba(209, 18, 69, 0.9)', gradientColorDegree: 120 },
+          { gradientColorStart: 'rgba(255, 219, 232, 0.9)', gradientColorEnd: 'rgba(230, 209, 56, 0.55)', gradientColorDegree: 120 }
+        ],
+        delay: 200,
+        fallSpeed: 1,
+        maxSize: 14,
+        minSize: 10
+      });
     </script>
   </body>
 </html>

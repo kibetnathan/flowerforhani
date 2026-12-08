@@ -1,0 +1,48 @@
+---
+import EnvelopeCard from './EnvelopeCard.astro';
+
+const items = [
+  {
+    src: '/9cb349fb-6b20-4794-9d30-bda9eb25fdf9%202.jpeg',
+    alt: 'Photo 1',
+    caption: 'for the quiet hours',
+  },
+  {
+    src: '/a55a1c55-38b1-4ddb-ac8d-969034a17fff.jpeg',
+    alt: 'Photo 2',
+    caption: 'for what blooms',
+  },
+  {
+    src: '/e337ddfd-937b-4d9b-9e86-fd3c6436d912.jpeg',
+    alt: 'Photo 3',
+    caption: 'for what is kept',
+  },
+  {
+    src: '/IMG_1889.jpeg',
+    alt: 'Photo 4',
+    caption: 'for what is felt',
+  },
+];
+---
+
+<section class="relative z-10 px-6 pb-20 pt-4 sm:pb-28">
+  <div class="mx-auto max-w-6xl">
+
+
+    <div class="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:thin] [scrollbar-color:#750324_transparent]" aria-label="Envelope carousel">
+      {items.map((item) => (
+        <EnvelopeCard src={item.src} alt={item.alt} caption={item.caption} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-envelope]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('data-open') === 'true';
+      button.setAttribute('data-open', String(!open));
+      button.setAttribute('aria-pressed', String(!open));
+    });
+  });
+</script>

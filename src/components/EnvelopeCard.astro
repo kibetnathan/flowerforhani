@@ -1,0 +1,50 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+const { src, alt, caption } = Astro.props;
+---
+
+<article class="w-[86vw] max-w-[340px] shrink-0 snap-center sm:w-[400px] sm:max-w-none">
+  <button
+    type="button"
+    class="group relative block w-full cursor-pointer bg-transparent p-0 text-left outline-none"
+    data-envelope
+    data-open="false"
+    aria-pressed="false"
+    aria-label={`Open envelope: ${caption}`}
+  >
+    <div class="relative mx-auto h-[420px] w-full overflow-hidden sm:h-[470px]">
+      <div class="absolute inset-x-0 bottom-[30px] z-20 transition-transform duration-500 ease-out translate-y-[165px] group-data-[open=true]:-translate-y-[150px] sm:bottom-[36px] sm:translate-y-[185px] sm:group-data-[open=true]:-translate-y-[175px]">
+        <div class="mx-auto w-[210px] border-[3px] border-double border-[#d5c999] bg-[#EAEBE1] p-2 shadow-[0_10px_24px_rgba(0,0,0,0.35)] sm:w-[274px]">
+          <img src={src} alt={alt} loading="lazy" class="block h-[176px] w-full object-cover sm:h-[208px]" />
+        </div>
+      </div>
+
+      <div class="absolute inset-x-0 bottom-0 z-10 h-[240px] sm:h-[290px]">
+        <svg class="block h-full w-full" viewBox="0 0 332 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="28" width="328" height="220" rx="8" fill="#f25485" />
+          <path d="M2 36 L166 152 L330 36" fill="#ffdbe8" />
+        </svg>
+      </div>
+
+      <div class="absolute inset-x-0 bottom-0 z-30 h-[240px] sm:h-[290px]">
+        <svg class="block h-full w-full" viewBox="0 0 332 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 246 L128 132 L166 160 L204 132 L330 246 Z" fill="#ffdbe8" stroke="#750324" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M2 36 L2 246 L128 132 Z" fill="#ffdbe8" stroke="#750324" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M330 36 L330 246 L204 132 Z" fill="#ffdbe8" stroke="#750324" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M2 246 L330 246" stroke="#750324" stroke-width="2.5" />
+          <rect x="2" y="28" width="328" height="220" rx="8" stroke="#750324" stroke-width="3" />
+          <path d="M146 150 L166 166 L186 150" stroke="#d11245" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="pointer-events-none absolute bottom-6 left-1/2 z-40 -translate-x-1/2 transition-opacity duration-300 group-data-[open=true]:opacity-0">
+        <p class="m-0 font-['Mako',serif] text-[10px] uppercase tracking-[0.24em] text-[#750324] [text-indent:0.24em]">tap to open</p>
+      </div>
+    </div>
+  </button>
+</article>

@@ -1,0 +1,20 @@
+---
+import EnvelopeSmall from './EnvelopeSmall.astro';
+import EnvelopeMain from './EnvelopeMain.astro';
+---
+
+<main class="relative z-10 flex min-h-screen items-center justify-center px-6 py-12">
+  <article class="relative mx-auto my-5 w-full max-w-[700px] bg-[#EAEBE1] bg-[repeating-linear-gradient(transparent,transparent_27px,#d5c999_27px,#d5c999_28px)] bg-[length:100%_28px] bg-[position:0_6px] px-[18px] pb-8 pl-[56px] pr-6 pt-8 text-[#3f3422] shadow-[0_18px_50px_rgba(0,0,0,0.45)] before:absolute before:left-0 before:top-0 before:h-[6px] before:w-full before:bg-[#EAEBE1] before:content-[''] after:absolute after:bottom-0 after:left-[42px] after:top-0 after:w-0 after:border-l-[3px] after:border-double after:border-[#d5c999] after:content-['']">
+    <div class="relative z-10">
+      <div class="mb-8 flex items-end justify-center gap-2 pr-6 sm:gap-3" aria-hidden="true">
+        <EnvelopeSmall class="block h-12 w-16 translate-y-2.5 -rotate-[10deg] sm:h-[72px] sm:w-24" />
+        <EnvelopeMain class="block h-[78px] w-[104px] -translate-y-1 sm:h-[105px] sm:w-[140px]" />
+        <EnvelopeSmall class="block h-12 w-16 translate-y-2.5 rotate-[10deg] sm:h-[72px] sm:w-24" />
+      </div>
+      <h1 class="m-0 mt-1 pb-[6px] font-['Gentium_Basic',serif] text-[34px] font-light leading-[42px] tracking-[1px] text-[#750324] sm:text-[60px] sm:leading-[56px]">
+        To My Liver,
+        <span class="mt-1 block text-[#d11245] sm:text-[46px]">you know my body</span>
+      </h1>
+    </div>
+  </article>
+</main>
