@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import PaperHero from '../components/PaperHero.astro';
 import EnvelopeCarousel from '../components/EnvelopeCarousel.astro';
+import FlowerBuriedEnvelope from '../components/FlowerBuriedEnvelope.astro';
 ---
 
 <html lang="en" class="h-full bg-black">
@@ -20,8 +21,24 @@ import EnvelopeCarousel from '../components/EnvelopeCarousel.astro';
     <canvas id="gl" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 block h-full w-full"></canvas>
     <PaperHero />
     <EnvelopeCarousel />
+    <FlowerBuriedEnvelope />
     <script>
       import '../scripts/lilies.ts';
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sakura-js@1.2.0/dist/sakura.min.css" />
+    <script is:inline src="https://cdn.jsdelivr.net/npm/sakura-js@1.2.0/dist/sakura.min.js"></script>
+    <script is:inline>
+      new Sakura('body', {
+        colors: [
+          { gradientColorStart: 'rgba(255, 219, 232, 0.95)', gradientColorEnd: 'rgba(242, 84, 133, 0.9)', gradientColorDegree: 120 },
+          { gradientColorStart: 'rgba(242, 84, 133, 0.95)', gradientColorEnd: 'rgba(209, 18, 69, 0.9)', gradientColorDegree: 120 },
+          { gradientColorStart: 'rgba(255, 219, 232, 0.9)', gradientColorEnd: 'rgba(230, 209, 56, 0.55)', gradientColorDegree: 120 }
+        ],
+        delay: 200,
+        fallSpeed: 1,
+        maxSize: 14,
+        minSize: 10
+      });
     </script>
   </body>
 </html>
