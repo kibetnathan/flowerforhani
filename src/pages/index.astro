@@ -2,23 +2,23 @@
 import '../styles/global.css';
 ---
 
-<html lang="en">
+<html lang="en" class="h-full bg-black">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Liver, you know my body</title>
   </head>
-  <body>
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <main class="hero">
-      <div class="hero-inner">
-        <div class="envelopes" aria-hidden="true">
-          <svg class="envelope envelope-left" viewBox="0 0 96 72" width="96" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <body class="m-0 min-h-full overflow-x-hidden bg-black text-[#ffdbe8] font-['Iowan_Old_Style','Palatino_Nova','Palatino_Linotype','Book_Antiqua',Palatino,Georgia,serif]">
+    <canvas id="gl" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 block h-full w-full"></canvas>
+    <main class="relative z-10 flex min-h-screen items-center justify-center bg-[radial-gradient(ellipse_70%_55%_at_50%_52%,rgba(117,3,36,0.18)_0%,rgba(0,0,0,0)_70%)] px-6 py-12">
+      <div class="max-w-[900px] px-6 py-10 text-center">
+        <div class="mx-auto mb-6 flex items-end justify-center gap-1 drop-shadow-[0_10px_30px_rgba(209,18,69,0.2)] sm:mb-7 sm:gap-2.5" aria-hidden="true">
+          <svg class="block h-12 w-16 translate-y-2.5 -rotate-[10deg] opacity-85 sm:h-[72px] sm:w-24" viewBox="0 0 96 72" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="3" y="16" width="90" height="52" rx="4" fill="#750324" fill-opacity="0.35" stroke="#f25485" stroke-width="1.5"/>
             <path d="M3 20 L48 44 L93 20" stroke="#ffdbe8" stroke-width="1.5" stroke-linejoin="round"/>
             <path d="M3 66 L36 40 M93 66 L60 40" stroke="#d11245" stroke-width="1.2" stroke-opacity="0.9"/>
           </svg>
-          <svg class="envelope envelope-main" viewBox="0 0 120 90" width="140" height="105" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="block h-[78px] w-[104px] -translate-y-1 sm:h-[105px] sm:w-[140px]" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="envFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#d11245" stop-opacity="0.28"/>
@@ -31,13 +31,17 @@ import '../styles/global.css';
             <path d="M4 82 L44 48 M116 82 L76 48" stroke="#f25485" stroke-width="1.3"/>
             <path d="M52 44 L60 50 L68 44" stroke="#e6d138" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <svg class="envelope envelope-right" viewBox="0 0 96 72" width="96" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="block h-12 w-16 translate-y-2.5 rotate-[10deg] opacity-85 sm:h-[72px] sm:w-24" viewBox="0 0 96 72" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="3" y="16" width="90" height="52" rx="4" fill="#750324" fill-opacity="0.35" stroke="#f25485" stroke-width="1.5"/>
             <path d="M3 20 L48 44 L93 20" stroke="#ffdbe8" stroke-width="1.5" stroke-linejoin="round"/>
             <path d="M3 66 L36 40 M93 66 L60 40" stroke="#d11245" stroke-width="1.2" stroke-opacity="0.9"/>
           </svg>
         </div>
-        <h1 class="hero-title">My Liver, <span class="hero-accent">you know my body</span></h1>
+        <p class="m-0 mb-[18px] text-[10px] uppercase tracking-[0.32em] text-[#f25485] [text-indent:0.32em] sm:text-xs sm:tracking-[0.42em] sm:[text-indent:0.42em]">a note, sealed</p>
+        <h1 class="m-0 text-balance text-[clamp(2.2rem,7vw,5.4rem)] font-normal leading-[1.08] tracking-[0.01em] text-[#ffdbe8] [text-shadow:0_0_60px_rgba(209,18,69,0.25),0_2px_24px_rgba(0,0,0,0.9)]">
+          My Liver,
+          <span class="mt-[0.18em] block italic text-[#f25485]">you know my body</span>
+        </h1>
       </div>
     </main>
     <script>
