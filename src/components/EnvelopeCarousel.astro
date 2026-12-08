@@ -1,0 +1,51 @@
+---
+import EnvelopeCard from './EnvelopeCard.astro';
+
+const items = [
+  {
+    src: 'https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=900&q=80',
+    alt: 'Pink flowers in soft light',
+    caption: 'for the quiet hours',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80',
+    alt: 'Rose petals close up',
+    caption: 'for what blooms',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80',
+    alt: 'Flower bouquet in warm tones',
+    caption: 'for what is kept',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
+    alt: 'Orange and pink flowers',
+    caption: 'for what is felt',
+  },
+];
+---
+
+<section class="relative z-10 px-6 pb-20 pt-4 sm:pb-28">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-8 text-center">
+      <p class="m-0 font-['Mako',serif] text-[11px] uppercase tracking-[0.32em] text-[#f25485] [text-indent:0.32em]">sealed notes</p>
+      <h2 class="m-0 mt-3 font-['Gentium_Basic',serif] text-3xl font-normal tracking-[0.02em] text-[#ffdbe8] sm:text-4xl">Little envelopes</h2>
+    </div>
+
+    <div class="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:thin] [scrollbar-color:#750324_transparent]" aria-label="Envelope carousel">
+      {items.map((item) => (
+        <EnvelopeCard src={item.src} alt={item.alt} caption={item.caption} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-envelope]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('data-open') === 'true';
+      button.setAttribute('data-open', String(!open));
+      button.setAttribute('aria-pressed', String(!open));
+    });
+  });
+</script>
