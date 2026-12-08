@@ -6,10 +6,40 @@ import '../styles/global.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lily Point-Lines</title>
+    <title>My Liver, you know my body</title>
   </head>
   <body>
-    <canvas id="gl"></canvas>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <main class="hero">
+      <div class="hero-inner">
+        <div class="envelopes" aria-hidden="true">
+          <svg class="envelope envelope-left" viewBox="0 0 96 72" width="96" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="16" width="90" height="52" rx="4" fill="#750324" fill-opacity="0.35" stroke="#f25485" stroke-width="1.5"/>
+            <path d="M3 20 L48 44 L93 20" stroke="#ffdbe8" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M3 66 L36 40 M93 66 L60 40" stroke="#d11245" stroke-width="1.2" stroke-opacity="0.9"/>
+          </svg>
+          <svg class="envelope envelope-main" viewBox="0 0 120 90" width="140" height="105" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="envFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d11245" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#750324" stop-opacity="0.45"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="20" width="112" height="64" rx="5" fill="url(#envFill)" stroke="#ffdbe8" stroke-width="1.5"/>
+            <path d="M4 24 L60 58 L116 24" stroke="#ffdbe8" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M60 58 L60 24" stroke="#f25485" stroke-width="0.8" stroke-opacity="0.5"/>
+            <path d="M4 82 L44 48 M116 82 L76 48" stroke="#f25485" stroke-width="1.3"/>
+            <path d="M52 44 L60 50 L68 44" stroke="#e6d138" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="envelope envelope-right" viewBox="0 0 96 72" width="96" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="16" width="90" height="52" rx="4" fill="#750324" fill-opacity="0.35" stroke="#f25485" stroke-width="1.5"/>
+            <path d="M3 20 L48 44 L93 20" stroke="#ffdbe8" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M3 66 L36 40 M93 66 L60 40" stroke="#d11245" stroke-width="1.2" stroke-opacity="0.9"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">My Liver, <span class="hero-accent">you know my body</span></h1>
+      </div>
+    </main>
     <script>
       import '../scripts/lilies.ts';
     </script>
